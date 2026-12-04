@@ -1,0 +1,22 @@
+function Get-PoshIsFunNewsFeed {
+   <#
+   .SYNOPSIS
+   Retrieves the latest news feed from Posh Is Fun.
+   .DESCRIPTION
+   This function fetches the RSS feed from Posh Is Fun and displays the latest news items.
+   .COMPONENT
+    RSS News Feed
+   .FUNCTIONALITY
+    Retrieves the latest news feed from Posh Is Fun and displays the title, publication date, and link for each news item in the terminal.
+   .NOTES
+   Developed by: ITNinja01
+   Date: 12-03-2026
+   Version: 1.0
+    #>
+   
+    Write-Host 'Retrieving the latest news feed from Posh Is Fun...' -ForegroundColor Yellow
+
+    $NewsSource = Invoke-RestMethod -Uri 'https://www.powershellisfun.com/feed/'
+
+    $NewsSource | Sort-Object { [datetime]$_.pubDate } | Select-Object title, pubDate, Link | Format-List
+}

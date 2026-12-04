@@ -10,7 +10,7 @@ function Get-TheVergeNewsFeed {
     Retrieves the latest news feed from The Verge and displays the title, publication date, and link for each news item in the terminal.
    .NOTES
    Developed by: ITNinja01
-   Date: 12-03-2026
+   Date: 12-04-2026
    Version: 1.0
     #>
    
@@ -18,5 +18,17 @@ function Get-TheVergeNewsFeed {
 
     $NewsSource = Invoke-RestMethod -Uri 'https://www.theverge.com/rss/index.xml'
 
-    $NewsSource | Sort-Object { [datetime]$_.published } | Select-Object title, published, Link | Format-List
+    $crlf = [Environment]::NewLine
+
+    # We will iterate through each item and display the title, link, and publication date. Could not use what came from the RSS feed as it was not in a usable format and would not display correctly in the terminal.
+    $NewsSource | ForEach-Object {
+    $Title = $_.title.'#cdata-section'
+    $Link = $_.link.href
+    $PublishedDate = $_.published
+
+    Write-Host "Title: $Title"
+    Write-Host "$Link"
+    Write-Host "$PublishedDate"
+    $crlf
+}
 }

@@ -10,8 +10,8 @@ function Get-TheVergeNewsFeed {
     Retrieves the latest news feed from The Verge and displays the title, publication date, and link for each news item in the terminal.
    .NOTES
    Developed by: ITNinja01
-   Date: 12-04-2026
-   Version: 1.0
+   Date: 12-09-2026
+   Version: 1.0.1
     #>
    
     Write-Host 'Retrieving the latest news feed from The Verge...' -ForegroundColor Magenta
@@ -27,8 +27,8 @@ function Get-TheVergeNewsFeed {
     $PublishedDate = $_.published
 
     Write-Host "Title: $Title"
-    Write-Host "$Link"
-    Write-Host "$PublishedDate"
+    Write-Host "Link: $Link"
+    Write-Host "pubDate: $PublishedDate"
     $crlf
 }
 }

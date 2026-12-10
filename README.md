@@ -13,6 +13,7 @@ not save or cache feed results.
 | `Get-NeoWinNewsFeed` | Neowin |
 | `Get-PoshIsFunNewsFeed` | PowerShellIsFun |
 | `Get-TechCrunchNewsFeed` | TechCrunch |
+| `Get-TheRegisterNewsFeed` | The Register |
 | `Get-TheVergeNewsFeed` | The Verge |
 | `Get-WindowsLatestNewsFeed` | Windows Latest |
 
@@ -40,6 +41,7 @@ Get-BleepingComputerNewsFeed
 Get-NeoWinNewsFeed
 Get-PoshIsFunNewsFeed
 Get-TechCrunchNewsFeed
+Get-TheRegisterNewsFeed
 Get-TheVergeNewsFeed
 Get-WindowsLatestNewsFeed
 ```

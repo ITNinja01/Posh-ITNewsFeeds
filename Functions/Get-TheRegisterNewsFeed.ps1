@@ -7,13 +7,13 @@ function Get-TheRegisterNewsFeed {
    .COMPONENT
     RSS News Feed
    .FUNCTIONALITY
-    Retrieves the latest news feed from The Register and displays the title, publication date, and link for each news item in the terminal.
+    Retrieves the latest news feed from The Register and displays the title, publication date, and link for each news item.
    .PARAMETER Feed
     Specifies the type of news feed to retrieve.
     .EXAMPLE
     Get-TheRegisterNewsFeed -Feed "All"
 
-    Retrieves the latest news feed from The Register and displays the title, publication date, and link for each news item in the terminal.
+    Retrieves the latest news feed from The Register and displays the title, publication date, and link for each news item.
 
     The Valid values for the Feed parameter are:
     All, Security, Cyber Crime, Patches, Research, CSO, On Prem, HPC, Networks, Personal Tech, Systems, Storage, Off Prem, Channel, Edge and IoT, PaaS and IaaS, SaaS, Software, AI and ML, Applications, Databases, DevOps, OSes, Virtualization, Offbeat, BOFH, Bootnotes, Columnists, Geeks Guide, Legal, Science, Site News
@@ -23,7 +23,7 @@ function Get-TheRegisterNewsFeed {
     https://www.theregister.com/design/page/feeds
     .NOTES
    Developed by: ITNinja01
-   Date: 12-10-2026
+   Date: 12-11-2026
    Version: 1.0.0
    #>
 
@@ -83,5 +83,19 @@ function Get-TheRegisterNewsFeed {
 
     $NewsSource = Invoke-RestMethod -Uri $URI
 
-    $NewsSource |  Select-Object Title, pubDate, Link | Format-List
+    Write-Host "Retrieving the latest news feed from The Register for the '$Feed' feed..." -ForegroundColor Yellow
+
+    # We will iterate through each item and display the title, link, and publication date for the 'All' feed. Therefore, we could not use what came from the RSS feed as it was not in a usable format and would not display correctly in the terminal for the rest of the feeds as well.
+    $NewsSource | ForEach-Object {
+        $Title = $_.title
+        if ($Title -is [System.Xml.XmlElement]) {
+            $Title = $Title.'#cdata-section'
+        }
+
+        [PSCustomObject]@{
+            Title   = [string]$Title
+            Link    = [string]$_.link
+            pubDate = [string]$_.pubDate
+        }
+    } | Sort-Object {[datetime]$_.pubDate} | Format-List
 }

@@ -12,7 +12,7 @@
     RootModule        = 'Posh-ITNewsFeeds.psm1'
 
     # Version number of this module.
-    ModuleVersion     = '1.0.0'
+    ModuleVersion     = '1.1.0'
 
     # Supported PSEditions
     # CompatiblePSEditions = @()
@@ -73,6 +73,7 @@
         'Get-BleepingComputerNewsFeed'
         'Get-NeoWinNewsFeed'
         'Get-PoshIsFunNewsFeed'
+        'Get-TheRegisterNewsFeed'   
         'Get-TechCrunchNewsFeed'
         'Get-TheVergeNewsFeed'
         'Get-WindowsLatestNewsFeed'
@@ -116,6 +117,7 @@
                 'TechCrunch'
                 'TheVerge'
                 'WindowsLatest'
+                'TheRegister'
             )
 
             # A URL to the license for this module.
@@ -135,9 +137,10 @@ Current News Sources
 BleepingComputer
 Neowin
 PowerShell is Fun
-TechChurch
+TechCrunch
 The Verge
 Windows Latest
+The Register
 
 Because the results are PowerShell objects, they can be piped into commands such as Where-Object, Sort-Object, and Select-Object to help find the news you're interested in."
 

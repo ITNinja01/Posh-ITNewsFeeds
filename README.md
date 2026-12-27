@@ -3,7 +3,11 @@
 Posh-ITNewsFeeds is a PowerShell module for checking recent technology and IT
 news from the command line. Each command requests a publisher's RSS feed and
 displays the available headline, publication date, and link. The module does
-not save or cache feed results.
+not save or cache feed results. It exports seven commands:
+`Get-BleepingComputerNewsFeed`, `Get-NeoWinNewsFeed`,
+`Get-PoshIsFunNewsFeed`, `Get-TechCrunchNewsFeed`,
+`Get-TheRegisterNewsFeed`, `Get-TheVergeNewsFeed`, and
+`Get-WindowsLatestNewsFeed`.
 
 ## News sources
 

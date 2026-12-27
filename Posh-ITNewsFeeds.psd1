@@ -12,7 +12,7 @@
     RootModule        = 'Posh-ITNewsFeeds.psm1'
 
     # Version number of this module.
-    ModuleVersion     = '1.1.0'
+    ModuleVersion     = '1.1.1'
 
     # Supported PSEditions
     # CompatiblePSEditions = @()
@@ -30,7 +30,7 @@
     Copyright         = '(c) ITNinja01. All rights reserved.'
 
     # Description of the functionality provided by this module
-    Description       = 'Posh-ITNewsFeeds is a PowerShell module that provides cmdlets to retrieve news feeds from various IT news sources, including BleepingComputer, NeoWin, PowerShellIsFun, TechCrunch, The Verge, and WindowsLatest.'
+    Description       = 'Retrieves recent IT and technology news from BleepingComputer, Neowin, PowerShellIsFun, TechCrunch, The Register, The Verge, and Windows Latest. The module provides Get-BleepingComputerNewsFeed, Get-NeoWinNewsFeed, Get-PoshIsFunNewsFeed, Get-TechCrunchNewsFeed, Get-TheRegisterNewsFeed, Get-TheVergeNewsFeed, and Get-WindowsLatestNewsFeed as functions.'
 
     # Minimum version of the PowerShell engine required by this module
     PowerShellVersion = '5.1'
